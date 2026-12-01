@@ -2538,8 +2538,8 @@ class timetables extends frontControllerApplication
 		$lines[] = '<p class="name">' . $booking['bookedForUserid'] . '</p>';	// The value is in HTML, with links
 		
 		# Add the location
-		$location = $booking['roomName'] . (strlen ($booking['buildingName']) ? ', ' . $booking['buildingName'] : '');
-		$lines[] = "<p class=\"location\"><a href=\"{$this->baseUrl}/rooms/" . htmlspecialchars (urlencode ($booking['roomMoniker'])) . '/">' . ($location ? htmlspecialchars ($location) : 'Location: ?') . '</a></p>';
+		$location = $booking['roomName'] . (strlen ($booking['buildingName'] ?? '') ? ', ' . $booking['buildingName'] : '');
+		$lines[] = "<p class=\"location\"><a href=\"{$this->baseUrl}/rooms/" . htmlspecialchars (urlencode ($booking['roomMoniker'] ?? '')) . '/">' . ($location ? htmlspecialchars ($location) : 'Location: ?') . '</a></p>';
 		
 		# Add the title
 		$lines[] = sprintf ('<p class="time">%s-%s%s</p>', $booking['startTimeFormatted'], $booking['untilTimeFormatted'], ($tooltipVersion ? ', ' . date ('jS F Y', strtotime ($booking['startDate'])) : ''));
